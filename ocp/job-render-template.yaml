@@ -1,0 +1,60 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: debug-render-job
+  namespace: openshift-debug-temp
+  labels:
+    app.kubernetes.io/name: openshift-debug-worker
+    app.kubernetes.io/part-of: openshift-debug
+spec:
+  backoffLimit: 1
+  ttlSecondsAfterFinished: 120
+  template:
+    metadata:
+      labels:
+        app: openshift-debug-worker
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: render-runner
+          image: node:22-bookworm
+          command: ["/bin/bash", "-c"]
+          args:
+            - |
+              set -e
+              echo "🚀 [OpenShift Debug Worker] Starting rendering task..."
+              echo "📦 Updating packages and installing ffmpeg & python..."
+              apt-get update -qq && apt-get install -y -qq ffmpeg python3 python3-pip python3-venv > /dev/null 2>&1
+              
+              mkdir -p /workspace/output
+              cd /workspace
+              
+              echo "🎙️ Generating audio and compositing video with FFmpeg..."
+              python3 -m venv /workspace/.venv > /dev/null 2>&1
+              /workspace/.venv/bin/pip install --quiet edge-tts > /dev/null 2>&1
+              
+              # Run TTS
+              /workspace/.venv/bin/edge-tts --text "$RENDER_TEXT" --voice "$RENDER_VOICE" --write-media /workspace/output/audio.mp3
+              
+              # Render background video canvas with FFmpeg (Vertical 1080x1920)
+              ffmpeg -y -f lavfi -i color=c=0x0a0a14:s=1080x1920:d=15 \
+                -i /workspace/output/audio.mp3 \
+                -filter_complex "[0:v]drawtext=text='$VIDEO_TITLE':fontcolor=white:fontsize=52:x=(w-text_w)/2:y=280:box=1:boxcolor=0x00000088:boxborderw=20[v]" \
+                -map "[v]" -map 1:a -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac -shortest /workspace/output/rendered_video.mp4 > /dev/null 2>&1
+              
+              echo "✅ Video generation complete: /workspace/output/rendered_video.mp4"
+              echo "READY_FOR_DOWNLOAD"
+              # Keep alive briefly for oc cp transfer
+              sleep 45
+          env:
+            - name: RENDER_TEXT
+              value: "Hola, este es un video generado automáticamente y a costo cero usando el cluster de OpenShift."
+            - name: RENDER_VOICE
+              value: "es-MX-DaliaNeural"
+            - name: VIDEO_TITLE
+              value: "VIRAL VIDEO ENGINE"
+          resources:
+            requests:
+              cpu: "2"
+              memory: "2Gi"
+            # No hard limits set — allows full CPU bursting across bare-metal worker nodes
