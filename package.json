@@ -1,0 +1,25 @@
+{
+  "name": "viral-video-engine",
+  "version": "1.0.0",
+  "description": "Autonomous, zero-cost viral video production engine powered by CPU-rendered code animations, neural TTS, automated Whisper subtitles, and OpenShift scale.",
+  "type": "module",
+  "main": "scripts/index.mjs",
+  "scripts": {
+    "render": "node scripts/render.mjs",
+    "generate": "node scripts/generate.mjs",
+    "test": "node --check scripts/*.mjs"
+  },
+  "keywords": [
+    "video-generator",
+    "viral-videos",
+    "shorts",
+    "tiktok",
+    "reels",
+    "remotion",
+    "claude-animations",
+    "edge-tts",
+    "ffmpeg"
+  ],
+  "author": "Adoptsomekids",
+  "license": "MIT"
+}

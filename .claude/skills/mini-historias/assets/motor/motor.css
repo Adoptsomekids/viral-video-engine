@@ -1,0 +1,112 @@
+/* motor.css: base visual. La marca y el clima se cambian con las variables de :root desde estilo.css. */
+@font-face { font-family: 'Caprasimo'; src: url('fuentes/caprasimo.woff2') format('woff2'); }
+@font-face { font-family: 'Chango'; src: url('fuentes/chango.woff2') format('woff2'); }
+@font-face { font-family: 'Gochi Hand'; src: url('fuentes/gochi-hand.woff2') format('woff2'); }
+@font-face { font-family: 'Grandstander'; src: url('fuentes/grandstander.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Bricolage'; src: url('fuentes/bricolage.woff2') format('woff2'); font-weight: 200 800; font-stretch: 75% 100%; }
+@font-face { font-family: 'Fraunces'; src: url('fuentes/fraunces.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Archivo'; src: url('fuentes/archivo.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; }
+
+:root {
+  /* color */
+  --tinta: #3a1d14;          /* contornos y texto: un oscuro calido, no negro puro */
+  --papel: #fff6e6;          /* fondo de globos y placas */
+  --acento: #e4572e;         /* palabra destacada, transiciones, remate */
+  --acento-2: #f2c14e;
+  --noche: #241a3a;
+  /* letra */
+  --fuente-titulo: 'Caprasimo', serif;
+  --fuente-globo: 'Grandstander', sans-serif;
+  --fuente-relato: 'Bricolage', sans-serif;
+  --fuente-mano: 'Gochi Hand', cursive;
+  /* trazo */
+  --trazo: 9px;
+  --radio: 46px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #15110f; overflow: hidden; }
+#escenario {
+  position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden;
+  background: #000; transform-origin: 0 0; font-family: var(--fuente-relato); color: var(--tinta);
+  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
+}
+.escena { position: absolute; inset: 0; overflow: hidden; display: none; }
+.mundo, .pantalla, .telon { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+.lienzo { position: absolute; left: -30px; top: -30px; width: 1140px; height: 1980px; overflow: hidden; }
+.lienzo > .mundo { left: 30px; top: 30px; }
+/* las puntas apenas mas oscuras: junta la mirada en el medio */
+.vineta { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; background: radial-gradient(112% 78% at 50% 44%, transparent 50%, color-mix(in oklab, var(--tinta) 24%, transparent) 100%); }
+.mundo > *, .pantalla > * { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.mundo svg, .pantalla svg, .telon svg { overflow: visible; display: block; }
+.telon { z-index: 900; pointer-events: none; }
+.grano { position: absolute; inset: 0; z-index: 890; pointer-events: none; }
+
+/* textos: cada palabra es un span propio para que entre a tiempo */
+.texto { white-space: normal; text-wrap: balance; text-align: center; line-height: 1.02; width: max-content; }
+.texto .pal { display: inline-block; white-space: pre; will-change: transform, opacity; }
+.texto .fuerte { color: var(--acento); }
+
+/* Archivo y Fraunces traen todos los pesos: sin pedirlo, los titulos salen finitos */
+.texto.titulo, .texto.remate, svg text[font-family*='titulo'] { font-weight: 900; font-synthesis: none; }
+.texto.titulo { font-family: var(--fuente-titulo); letter-spacing: -0.012em; line-height: 0.94; color: var(--papel); }
+.texto.titulo .pal { text-shadow: 0 0.055em 0 var(--tinta); -webkit-text-stroke: 0.07em var(--tinta); paint-order: stroke fill; }
+.texto.titulo .fuerte { color: var(--acento-2); }
+.sin-letra, .sin-letra * { color: transparent !important; -webkit-text-stroke-color: transparent !important; text-shadow: none !important; }
+
+.texto.placa { font-family: var(--fuente-relato); font-weight: 800; font-stretch: 88%; background: var(--papel); color: var(--tinta);
+  padding: 0.34em 0.62em 0.4em; border-radius: 0.34em; border: 7px solid var(--tinta); box-shadow: 0 12px 0 var(--tinta); }
+
+.texto.mano { font-family: var(--fuente-mano); line-height: 1; color: var(--papel); }
+
+.texto.remate { font-family: var(--fuente-titulo); line-height: 1; color: var(--tinta); background: var(--acento-2);
+  padding: 0.32em 0.56em 0.4em; border-radius: 0.3em; border: 8px solid var(--tinta); box-shadow: 0 14px 0 var(--tinta); }
+.texto.remate .fuerte { color: color-mix(in oklab, var(--acento) 74%, var(--tinta)); } /* va sobre acento-2: un poco mas oscuro para que se lea */
+
+/* con trazo de mano las placas tampoco salen de regla */
+.a-mano .texto.placa { border-radius: 0.42em 0.24em 0.46em 0.3em / 0.3em 0.4em 0.26em 0.44em; }
+.a-mano .texto.remate { border-radius: 0.22em 0.4em 0.26em 0.44em / 0.38em 0.24em 0.42em 0.28em; }
+
+/* cinta de papel pegada, con los bordes cortados a mano */
+.texto.cinta { font-family: var(--fuente-globo); font-weight: 900; text-transform: uppercase; line-height: 1; color: var(--tinta); background: color-mix(in oklab, var(--papel) 74%, #c9a55c); padding: 0.26em 0.72em 0.2em;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 12%, 100% 26%, calc(100% - 16px) 40%, 100% 55%, calc(100% - 20px) 70%, 100% 84%, calc(100% - 12px) 100%, 14px 100%, 0 88%, 18px 74%, 0 60%, 16px 45%, 0 30%, 20px 15%); }
+
+.texto.relato { font-family: var(--fuente-relato); font-weight: 800; font-stretch: 90%; line-height: 1.12; color: #fff; }
+.texto.relato .pal { padding: 0.02em 0.09em; border-radius: 0.18em; -webkit-text-stroke: 0.14em var(--tinta); paint-order: stroke fill; }
+.texto.relato .fuerte { color: var(--acento-2); }
+.texto.relato .activa { background: var(--acento); color: #fff; -webkit-text-stroke: 0; }
+
+.globo { width: 1px; height: 1px; }
+.mudo .globo, .mudo .texto, .mudo .comentario { visibility: hidden !important; } /* para mirar la historia sin leer nada */
+.globo-texto { font-family: var(--fuente-globo); font-weight: 700; line-height: 1.06; color: var(--tinta); text-align: center; text-wrap: balance; width: max-content; }
+.globo-texto .pal { display: inline-block; white-space: pre; }
+.globo-texto .fuerte { color: var(--acento); }
+.globo-texto.grito { font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; }
+/* rotulado de historieta: todo en mayuscula, menos los susurros */
+.mayusculas .globo-texto:not(.susurro) { text-transform: uppercase; font-weight: 800; line-height: 1; letter-spacing: -0.005em; }
+.mayusculas .globo-texto.grito { font-weight: 900; }
+.globo-texto.susurro { font-weight: 500; font-style: italic; opacity: 0.86; }
+
+/* caja de comentario que se escribe sola */
+.comentario { font-family: var(--fuente-relato); color: var(--tinta); width: max-content; }
+.comentario b { display: block; width: max-content; font-weight: 800; font-size: 72px; line-height: 1; background: var(--acento-2); border: 8px solid var(--tinta); border-radius: 24px; padding: 12px 30px 20px; transform: rotate(-3deg); margin: 0 0 -24px 30px; position: relative; z-index: 1; }
+.comentario .caja { display: flex; align-items: center; position: relative; box-sizing: border-box; min-height: 164px; background: #fffdf8; border: 9px solid var(--tinta); border-radius: 82px; padding: 30px 36px 26px 46px; box-shadow: 0 13px 0 var(--tinta); }
+.comentario .letras { font-weight: 800; font-size: 84px; line-height: 1.1; white-space: pre; }
+.comentario i { flex: none; align-self: flex-end; width: 9px; height: 84px; margin-left: 5px; background: var(--acento); }
+.comentario svg { position: absolute; right: 34px; bottom: -50px; width: 84px; height: 84px; transform-origin: 42px 42px !important; }
+
+/* reproductor de la vista previa (no aparece en el render). Mientras corre va sin el trazo de mano, que en vivo la frena; en pausa se ve como en el video */
+.corriendo .lienzo { filter: none !important; }
+#mandos { position: fixed; right: 18px; top: 18px; width: 300px; font: 500 14px/1.4 'Bricolage', system-ui, sans-serif; color: #f6e9d8;
+  background: #2a211c; border-radius: 14px; padding: 14px; }
+#mandos button { font: inherit; font-weight: 700; color: #2a211c; background: #f2c14e; border: 0; border-radius: 9px; padding: 8px 12px; cursor: pointer; }
+#mandos button:focus-visible, #mandos input:focus-visible, #mandos li:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#mandos input[type=range] { width: 100%; margin: 12px 0 4px; accent-color: #f2c14e; }
+#mandos ul { list-style: none; margin: 10px 0 0; padding: 0; max-height: 50vh; overflow: auto; }
+#mandos li { padding: 5px 8px; border-radius: 7px; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
+#mandos li:hover, #mandos li.va { background: #43352c; }
+#zonas { position: absolute; inset: 0; z-index: 950; pointer-events: none; }
+#fallo { position: fixed; inset: 0; z-index: 9999; background: #2b0d0d; color: #ffdcd2; font: 500 17px/1.5 ui-monospace, Consolas, monospace; padding: 40px; white-space: pre-wrap; overflow: auto; }
+
+/* portada: solo el titulo, sin globos ni carteles de la escena */
+#escenario.tapa .escena .texto, #escenario.tapa .globo, #escenario.tapa .ruido, #escenario.tapa .comentario { visibility: hidden !important; }

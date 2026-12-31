@@ -1,0 +1,11 @@
+/* Identidad de esta historia. Cambia estos valores por los de la marca. */
+:root {
+  --tinta: #3a1d14;
+  --papel: #fff6e6;
+  --acento: #e4572e;
+  --acento-2: #f2c14e;
+  --fuente-titulo: 'Caprasimo', serif;      /* tambien: Chango, Fraunces, Archivo */
+  --fuente-globo: 'Grandstander', sans-serif;
+  --fuente-relato: 'Bricolage', sans-serif; /* tambien: Archivo */
+  --fuente-mano: 'Gochi Hand', cursive;
+}

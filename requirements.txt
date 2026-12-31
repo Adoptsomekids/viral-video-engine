@@ -1,0 +1,15 @@
+# Zero-cost Audio & TTS
+edge-tts>=6.1.10
+pydub>=0.25.1
+
+# Speech-to-Text & Subtitle Synchronization (CPU INT8 optimized)
+faster-whisper>=1.0.0
+
+# News & Trend Scraping
+feedparser>=6.0.11
+requests>=2.31.0
+beautifulsoup4>=4.12.3
+
+# Media Utilities
+Pillow>=10.2.0
+numpy>=1.26.0

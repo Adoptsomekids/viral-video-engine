@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Lámina de muestra</title>
+<style>
+/* Las letras y los estilos de texto son los mismos de mini-historias (assets/motor/motor.css): lo que se aprueba acá es lo que sale en el video. */
+@font-face { font-family: 'Caprasimo'; src: url('fuentes/caprasimo.woff2') format('woff2'); }
+@font-face { font-family: 'Chango'; src: url('fuentes/chango.woff2') format('woff2'); }
+@font-face { font-family: 'Gochi Hand'; src: url('fuentes/gochi-hand.woff2') format('woff2'); }
+@font-face { font-family: 'Grandstander'; src: url('fuentes/grandstander.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Bricolage'; src: url('fuentes/bricolage.woff2') format('woff2'); font-weight: 200 800; font-stretch: 75% 100%; }
+@font-face { font-family: 'Fraunces'; src: url('fuentes/fraunces.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Archivo'; src: url('fuentes/archivo.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; }
+
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+#hoja { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--papel); color: var(--tinta); font-family: var(--fuente-relato); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+#hoja > * { position: absolute; }
+#hoja svg { display: block; overflow: visible; }
+
+.texto { position: absolute; text-wrap: balance; text-align: center; line-height: 1.02; width: max-content; }
+.texto .pal { display: inline-block; white-space: pre; }
+.texto .fuerte { color: var(--acento); }
+.texto.titulo, .texto.remate { font-weight: 900; font-synthesis: none; } /* Archivo y Fraunces tienen todos los pesos: sin esto salen finitas */
+.texto.titulo { font-family: var(--fuente-titulo); letter-spacing: -0.012em; line-height: 0.94; color: var(--papel); }
+.texto.titulo .pal { text-shadow: 0 0.055em 0 var(--tinta); -webkit-text-stroke: 0.07em var(--tinta); paint-order: stroke fill; }
+.texto.titulo .fuerte { color: var(--acento-2); }
+.texto.placa { font-family: var(--fuente-relato); font-weight: 800; font-stretch: 88%; background: var(--papel); color: var(--tinta); padding: 0.34em 0.62em 0.4em; border-radius: 0.34em; border: 7px solid var(--tinta); box-shadow: 0 12px 0 var(--tinta); }
+.texto.remate { font-family: var(--fuente-titulo); line-height: 1; color: var(--tinta); background: var(--acento-2); padding: 0.32em 0.56em 0.4em; border-radius: 0.3em; border: 8px solid var(--tinta); box-shadow: 0 14px 0 var(--tinta); }
+.texto.remate .fuerte { color: color-mix(in oklab, var(--acento) 74%, var(--tinta)); }
+.texto.relato { font-family: var(--fuente-relato); font-weight: 800; font-stretch: 90%; line-height: 1.12; color: #fff; }
+.texto.relato .pal { padding: 0.02em 0.09em; border-radius: 0.18em; -webkit-text-stroke: 0.14em var(--tinta); paint-order: stroke fill; }
+.texto.relato .fuerte { color: #fff; background: var(--acento); -webkit-text-stroke: 0; }
+.texto.globo { font-family: var(--fuente-globo); font-weight: 700; line-height: 1.06; }
+
+#hoja svg text[font-family*='titulo'] { font-weight: 900; font-synthesis: none; }
+
+/* lámina 1 */
+.mitad { top: 0; width: 540px; }
+.mitad img { position: absolute; left: 60px; top: 50px; width: 420px; object-fit: contain; }
+.mitad p { position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; font-size: 32px; font-weight: 600; }
+.banda { left: 0; width: 1080px; height: 140px; background: var(--mueble); overflow: hidden; }
+.banda p { position: absolute; bottom: 10px; text-align: center; font-size: 30px; font-weight: 800; color: var(--tinta); background: var(--papel); padding: 2px 16px 5px; border-radius: 10px; }
+.franja { left: 0; width: 1080px; height: 116px; display: flex; align-items: center; justify-content: space-between; padding: 0 56px 4px; line-height: 1.12; }
+.franja b { display: block; font-size: 46px; font-weight: 800; letter-spacing: -0.01em; }
+.franja span { font-size: 32px; font-weight: 500; }
+.franja i { font-style: normal; font-size: 28px; font-weight: 500; line-height: 1.25; text-align: right; }
+.local { height: 700px; width: 540px; overflow: hidden; }
+.pie { font-size: 30px; font-weight: 700; background: var(--papel); color: var(--tinta); padding: 6px 20px 9px; border-radius: 12px; border: 5px solid var(--tinta); white-space: nowrap; }
+
+/* lámina 2 */
+.vineta { left: 24px; width: 1032px; overflow: hidden; border: 10px solid var(--tinta); border-radius: 10px; background: var(--fondo); }
+.vineta > * { position: absolute; }
+</style>
+<div id="hoja"></div>
+<script>
+/* Lo mínimo que decorados.js le pide al motor. */
+window.Motor = {
+  W: 1080, H: 1920,
+  generador: (semilla) => { let a = semilla >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; },
+  elegir: (tabla, clave, que) => { if (!Object.prototype.hasOwnProperty.call(tabla, clave)) throw new Error(`No existe ${que} "${clave}". Opciones: ${Object.keys(tabla).join(', ')}.`); return tabla[clave]; },
+};
+</script>
+<script src="decorados.js"></script>
+<script src="muestra.js"></script>
+</html>

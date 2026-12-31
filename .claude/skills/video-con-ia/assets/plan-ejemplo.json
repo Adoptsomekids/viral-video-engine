@@ -1,0 +1,80 @@
+{
+  "nombre": "el-viaje-de-tito",
+  "titulo": "Vive en la nieve y sale por un *helado*",
+  "cierre": { "texto": "¿Vos cuántas cuadras caminarías?", "dato": "" },
+  "vende": ["ice cream"],
+  "herramienta": "flow",
+  "cuenta": "gratis",
+  "calidad": "720p",
+  "intentos": 3,
+  "personajes": {
+    "Tito": "Tito, a small round penguin puppet made of matte navy blue felt, cream belly, short orange beak, two shiny black button eyes, bare round head, red knitted scarf with one loose thread, slightly worn fabric"
+  },
+  "lugares": {
+    "nieve": "an endless snowy plain at blue dusk, low drifts shaped by the wind, three dark pine trees far away, pale violet sky",
+    "barrio": "a quiet corner of a low neighborhood at night, old one-story houses, bare plane trees, wet cobblestones, plain house fronts, one street lamp, no signs"
+  },
+  "productos": {
+    "cucurucho": { "texto": "a waffle cone with two scoops of dulce de leche ice cream, matte creamy surface with spatula marks", "fotos": ["imagenes/cucurucho.jpg"] }
+  },
+  "luz": "handmade stop-motion look, soft cold blue ambient light with one small warm lamp on the right, 50mm lens, shallow depth of field, slightly muted colors",
+  "tomas": [
+    {
+      "id": "01-nieve",
+      "tipo": "GENERAR",
+      "dura": 5,
+      "que": "Tito, solo en la nieve, mira su vasito vacío. Levanta la vista: hay una luz a lo lejos.",
+      "personaje": "Tito",
+      "lugar": "nieve",
+      "cuadro": "he stands still on the left third of the frame, holding a small empty paper cup against his belly, looking down into it",
+      "accion": ["0-2s: he looks into the empty cup and his shoulders drop", "2-5s: he slowly lifts his head toward a tiny warm glow far away on the right"],
+      "plano": "medium shot, eye level",
+      "camara": "slow push in",
+      "sonido": "soft wind over snow"
+    },
+    {
+      "id": "02-camino",
+      "tipo": "GENERAR",
+      "dura": 5,
+      "que": "Tito cruza el barrio de noche, con paso corto y apurado.",
+      "personaje": "Tito",
+      "lugar": "barrio",
+      "cuadro": "he is on the left side of the frame, mid step, seen from the side, holding the empty paper cup",
+      "accion": ["0-5s: he waddles quickly along the pavement from left to right, his scarf trailing behind him"],
+      "plano": "wide shot, low angle",
+      "camara": "tracking shot moving with him",
+      "sonido": "tiny quick footsteps on wet stone, a dog far away"
+    },
+    {
+      "id": "03-mostrador",
+      "tipo": "FILMAR",
+      "dura": 5,
+      "que": "El local de verdad: una mano apoya un cucurucho en el mostrador. Celular quieto, a la altura del mostrador, con la luz prendida que usan siempre."
+    },
+    {
+      "id": "04-cucurucho",
+      "tipo": "ANIMAR",
+      "dura": 4,
+      "que": "El cucurucho real, bien de cerca. Una gota baja despacio y se frena en el borde.",
+      "producto": "cucurucho",
+      "foto": "imagenes/cucurucho.jpg",
+      "accion": ["0-4s: one thin drop of melted ice cream slides slowly down the side and stops at the edge of the waffle"],
+      "plano": "close-up, eye level",
+      "camara": "slow push in",
+      "sonido": "quiet room ambience"
+    },
+    {
+      "id": "05-vuelta",
+      "tipo": "GENERAR",
+      "dura": 5,
+      "que": "De vuelta en la nieve, Tito duerme abrazado al vasito. Abre un ojo: está vacío otra vez.",
+      "personaje": "Tito",
+      "lugar": "nieve",
+      "cuadro": "he sits asleep in the snow, eyes closed, hugging the small empty paper cup",
+      "accion": ["0-3s: he breathes slowly in his sleep", "3-5s: one eye opens and looks down into the empty cup"],
+      "plano": "medium shot, eye level",
+      "camara": "locked-off camera, no movement",
+      "sonido": "soft wind, a tiny snore"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+/* capas.css: como se ven los textos sobre el video. Los mismos estilos y nombres que las mini historias; la marca cambia las variables. */
+@font-face { font-family: 'Caprasimo'; src: url('fuentes/caprasimo.woff2') format('woff2'); }
+@font-face { font-family: 'Chango'; src: url('fuentes/chango.woff2') format('woff2'); }
+@font-face { font-family: 'Gochi Hand'; src: url('fuentes/gochi-hand.woff2') format('woff2'); }
+@font-face { font-family: 'Grandstander'; src: url('fuentes/grandstander.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Bricolage'; src: url('fuentes/bricolage.woff2') format('woff2'); font-weight: 200 800; font-stretch: 75% 100%; }
+@font-face { font-family: 'Fraunces'; src: url('fuentes/fraunces.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Archivo'; src: url('fuentes/archivo.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; }
+
+:root {
+  --tinta: #3a1d14; --papel: #fff6e6; --acento: #e4572e; --acento-2: #f2c14e; --fondo: #fff6e6;
+  --sobre-acento: #fff; --sobre-fondo: #3a1d14; --fuerte-fondo: #e4572e;
+  --fuente-titulo: 'Caprasimo', serif; --fuente-relato: 'Bricolage', sans-serif; --fuente-mano: 'Gochi Hand', cursive;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: transparent; overflow: hidden; }
+#escenario { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; color: var(--tinta); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+
+/* cada capa se ancla arriba, al medio o abajo de la zona segura; x = 504 es el centro de esa zona */
+.capa { position: absolute; left: 0; top: 0; z-index: 1; visibility: hidden; transform-origin: 50% 50%; }
+.texto { text-align: center; line-height: 1.02; width: max-content; }
+.texto .pal { display: inline-block; white-space: pre; }
+.texto .linea { display: block; white-space: nowrap; }
+
+.titulo { font-family: var(--fuente-titulo); font-weight: 900; font-synthesis: none; letter-spacing: -0.012em; line-height: 0.98; color: var(--papel); text-wrap: balance; }
+.titulo .pal { text-shadow: 0 0.055em 0 var(--tinta); -webkit-text-stroke: 0.13em var(--tinta); paint-order: stroke fill; }
+.titulo .fuerte { color: var(--acento-2); }
+
+.placa { font-family: var(--fuente-relato); font-weight: 800; font-stretch: 88%; background: var(--papel); color: var(--tinta); text-wrap: balance;
+  padding: 0.34em 0.62em 0.4em; border-radius: 0.34em; border: 7px solid var(--tinta); box-shadow: 0 12px 0 var(--tinta); }
+.placa .fuerte { color: var(--acento); }
+
+.mano { font-family: var(--fuente-mano); line-height: 1; color: var(--papel); text-wrap: balance; }
+.mano .pal { -webkit-text-stroke: 0.14em var(--tinta); paint-order: stroke fill; }
+.mano .fuerte { color: var(--acento-2); }
+
+/* subtitulos: contorno grueso para que se lean sobre cualquier fondo */
+.relato { font-family: var(--fuente-relato); font-weight: 800; font-stretch: 90%; line-height: 1.16; color: #fff; }
+.relato .pal { padding: 0 0.125em; border-radius: 0.18em; -webkit-text-stroke: 0.2em var(--tinta); paint-order: stroke fill; text-shadow: 0 0.04em 0 var(--tinta), 0 0 0.3em color-mix(in srgb, var(--tinta) 70%, transparent); }
+.relato .activa { background: var(--acento); color: var(--sobre-acento); -webkit-text-stroke: 0; text-shadow: none; }
+.relato.frase .linea { width: max-content; margin: 0 auto; background: color-mix(in srgb, var(--tinta) 90%, transparent); padding: 0.05em 0.42em 0.13em; }
+.relato.frase .linea:first-child { border-radius: 0.24em 0.24em 0 0; padding-top: 0.13em; }
+.relato.frase .linea:last-child { border-radius: 0 0 0.24em 0.24em; padding-bottom: 0.2em; }
+.relato.frase .linea.larga, .relato.frase .linea:only-child { border-radius: 0.24em; }
+.relato.frase .pal { padding: 0; -webkit-text-stroke: 0; text-shadow: none; }
+
+/* el logo va sobre una tarjetita para que se vea con cualquier fondo */
+.logo { padding: 16px 20px; border-radius: 22px; }
+.logo img { display: block; max-width: 180px; max-height: 84px; }
+.logo.lleno { padding: 0; }
+.logo.lleno img { max-width: 210px; max-height: 120px; border-radius: 18px; }
+
+/* placa entera y cierre: tapan todo el video. Un pixel menos de alto a proposito: si la foto no tiene nada transparente,
+   Chrome la guarda sin canal alfa y ffmpeg deja de superponer al encontrar un formato distinto */
+.entera { position: absolute; left: 0; top: 0; z-index: 2; width: 1080px; height: 1919px; background: var(--fondo); visibility: hidden; overflow: hidden; }
+.entera .guarda { position: absolute; left: 0; width: 1080px; height: 150px; }
+.entera .guarda.arriba { top: 0; }
+.entera .guarda.abajo { bottom: 0; }
+.entera.con-franja { background: transparent; }
+.panel { position: absolute; left: 0; width: 1080px; background: var(--fondo); }
+.panel .guarda { height: 75px; }
+.panel .filo { position: absolute; left: 0; width: 1080px; height: 14px; background: var(--acento); }
+.panel .filo.arriba { top: 0; }
+.panel .filo.abajo { bottom: 0; }
+.entera .texto { position: absolute; left: 0; top: 0; color: var(--sobre-fondo); }
+.entera .titulo .pal { text-shadow: none; -webkit-text-stroke: 0; }
+.entera .titulo .fuerte { color: var(--fuerte-fondo); }
+.entera img { position: absolute; left: 0; top: 0; max-width: 620px; max-height: 400px; }
+.con-franja img { max-height: 270px; }
+.entera .dato { font-family: var(--fuente-relato); font-weight: 800; font-stretch: 88%; background: var(--acento); color: var(--sobre-acento); padding: 0.4em 0.8em 0.46em; border-radius: 1.2em; line-height: 1.05; text-wrap: balance; }

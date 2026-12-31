@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Build & Output directories
+dist/
+output/
+tmp/
+temp/
+*.mp4
+*.wav
+*.mp3
+*.png
+*.jpg
+*.webm
+!assets/
+!templates/
+
+# Environment & Secrets
+.env
+.env.local
+*.log
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

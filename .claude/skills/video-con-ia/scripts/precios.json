@@ -1,0 +1,116 @@
+{
+  "verificado": "2026-12-29",
+  "vence": "2027-01-28",
+  "como_verificar": "Abrir las direcciones de 'mirar' de la herramienta que se va a usar, comparar cada numero, y guardar una copia corregida de este archivo al lado de plan.json (o en la carpeta de arriba) con las dos fechas nuevas: 'verificado' es hoy y 'vence', treinta dias despues.",
+  "herramientas": {
+    "flow": {
+      "nombre": "Google Flow (Omni 1.2 Flash)",
+      "unidad": "creditos",
+      "dura": { "gratis": [3, 10], "paga": [3, 15] },
+      "enteros": true,
+      "imagenes": 6,
+      "personajes": 2,
+      "voz_en_castellano": false,
+      "imagenes_con": "En Flow se hacen con Nano Banana 3, que viene incluido.",
+      "por_segundo": { "360p": 1, "720p": 3 },
+      "despues_de_10": { "720p": 6 },
+      "planes": [
+        { "nombre": "sin suscripcion", "cuenta": "gratis", "creditos_por_dia": 50 },
+        { "nombre": "Google AI Plus", "creditos_por_mes": 200, "precio": 7460.05, "moneda": "ARS" },
+        { "nombre": "Google AI Pro", "creditos_por_mes": 1000, "precio": 29885.05, "moneda": "ARS" },
+        { "nombre": "Google AI Ultra", "creditos_por_mes": 10000, "precio": 149485.05, "moneda": "ARS" }
+      ],
+      "avisos": [
+        "Los precios en pesos salen de la pagina de Google. No pude confirmar si incluyen impuestos: mirar el total antes de pagar.",
+        "No pude confirmar cuantos creditos gastan las imagenes fijas: mirar el saldo antes y despues de la primera."
+      ],
+      "avisos_gratis": [
+        "La ayuda de Flow no dice de forma directa si lo hecho sin suscripcion se puede usar en publicidad: remite a los terminos.",
+        "En horas pico, de 11 a 14 de Argentina mas o menos, sin suscripcion puede no dejar generar."
+      ],
+      "mirar": [
+        "https://support.google.com/flow/answer/16526234?hl=en",
+        "https://support.google.com/flow/answer/16352836?hl=en",
+        "https://gemini.google/ar/subscriptions/?hl=es-419"
+      ]
+    },
+    "kling": {
+      "nombre": "la web de Kling (Kling 4.0)",
+      "unidad": "creditos",
+      "dura": { "paga": [3, 30] },
+      "imagenes": 10,
+      "voz_en_castellano": true,
+      "por_segundo": { "720p": null, "1080p": null },
+      "referencia": "kling-api",
+      "sin_gratis": "Sin membresia paga Kling no permite el uso comercial, y publicar para un negocio lo es.",
+      "planes": [
+        { "nombre": "Standard", "creditos_por_mes": 660, "precio": 10, "moneda": "USD", "segun_terceros": true },
+        { "nombre": "Pro", "creditos_por_mes": 3000, "precio": 37, "moneda": "USD", "segun_terceros": true }
+      ],
+      "avisos": ["Los planes de la web salen de un relevamiento de terceros del 8/12/2026: mirarlos en kling.ai antes de pagar."],
+      "mirar": [
+        "https://kling.ai/quickstart/kling-4-model-user-guide",
+        "https://kling.ai/docs/payment-policy",
+        "https://kling.ai/docs/user-policy"
+      ]
+    },
+    "runway-omni": {
+      "nombre": "Runway (Omni 1.2 Flash)",
+      "unidad": "creditos",
+      "dura": { "paga": [3, 10] },
+      "enteros": true,
+      "imagenes": 6,
+      "personajes": 2,
+      "voz_en_castellano": false,
+      "por_segundo": { "1080p": 10 },
+      "sin_gratis": "Los planes de Runway que se pueden usar sin marca de agua son pagos.",
+      "planes": [
+        { "nombre": "Standard", "creditos_por_mes": 625, "precio": 15, "moneda": "USD" },
+        { "nombre": "Pro", "creditos_por_mes": 2250, "precio": 35, "moneda": "USD" },
+        { "nombre": "Max", "creditos_por_mes": 9500, "precio": 95, "moneda": "USD" }
+      ],
+      "avisos": ["Runway no dice cuantos segundos por toma acepta con Omni: la revision deja hasta 10."],
+      "mirar": ["https://runway.com/pricing", "https://academy.runwayml.com/models-pricing"]
+    },
+    "runway-kling": {
+      "nombre": "Runway (Kling 4.0)",
+      "unidad": "creditos",
+      "dura": { "paga": [3, 30] },
+      "imagenes": 10,
+      "voz_en_castellano": true,
+      "por_segundo": { "1080p": 23.5 },
+      "sin_gratis": "Los planes de Runway que se pueden usar sin marca de agua son pagos.",
+      "planes": [
+        { "nombre": "Standard", "creditos_por_mes": 625, "precio": 15, "moneda": "USD" },
+        { "nombre": "Pro", "creditos_por_mes": 2250, "precio": 35, "moneda": "USD" },
+        { "nombre": "Max", "creditos_por_mes": 9500, "precio": 95, "moneda": "USD" }
+      ],
+      "mirar": ["https://runway.com/pricing", "https://academy.runwayml.com/models-pricing"]
+    },
+    "omni-api": {
+      "nombre": "la API de Google (Omni 1.2 Flash)",
+      "unidad": "USD",
+      "dura": { "paga": [3, 15] },
+      "enteros": true,
+      "imagenes": 6,
+      "personajes": 2,
+      "voz_en_castellano": false,
+      "por_segundo": { "360p": 0.023, "720p": 0.07, "1080p": 0.104, "4K": 0.209 },
+      "por_imagen": 0.0336,
+      "sin_gratis": "Por API no hay nivel gratis.",
+      "avisos": ["Un conector de otra empresa puede cobrar distinto: vale el precio que muestre el conector."],
+      "mirar": ["https://aistudio.google.com/docs/pricing", "https://aistudio.google.com/docs/omni"]
+    },
+    "kling-api": {
+      "nombre": "la API de Kling (Kling 4.0)",
+      "unidad": "USD",
+      "dura": { "paga": [3, 30] },
+      "imagenes": 10,
+      "voz_en_castellano": true,
+      "por_segundo": { "720p": 0.157, "1080p": 0.235, "4K": 0.549 },
+      "sin_gratis": "Por API no hay nivel gratis.",
+      "avisos": ["Un conector de otra empresa puede cobrar distinto: vale el precio que muestre el conector."],
+      "mirar": ["https://kling.ai/document-api/pricing/base/video.md"]
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "nombre": "plantillas",
+  "herramienta": "flow",
+  "cuenta": "gratis",
+  "calidad": "720p",
+  "intentos": 3,
+  "personajes": {
+    "Renata": "Renata, a woman in her early thirties, round face, short curly dark brown hair, thick eyebrows, a small mole under the left eye, mustard yellow raincoat over a gray wool sweater, dark blue jeans, worn brown ankle boots",
+    "Rulo": "Rulo, a short old brass screw standing upright on its tip, scratched golden metal, round slotted head like a flat cap, a face made of only two small white eyes with black pupils, thin wire arms"
+  },
+  "lugares": {
+    "comedor": "a small dining room at midday, wooden shutters half closed, a table with a checkered oilcloth, an old metal fan on a stool, a thin white curtain",
+    "vereda": "a narrow sidewalk in an old low neighborhood on a rainy afternoon, puddles, bare trees, plain house fronts with closed wooden shutters, no signs",
+    "banco de trabajo": "the top of an old wooden workbench, sawdust, glass jars full of screws out of focus in the background, no labels",
+    "calle de antes": "a cobblestone street of low houses in the 1960s, a black delivery bicycle leaning on a whitewashed wall, a wicker chair by an open door, bare walls, no signs",
+    "pared": "a plain cream plaster wall with a slightly rough texture, nothing else in the frame"
+  },
+  "productos": {
+    "cafe": { "texto": "a white ceramic cup of black coffee on a pale wood table", "fotos": ["imagenes/cafe.jpg"] },
+    "dulce de leche": { "texto": "an open glass jar of dulce de leche, thick caramel brown cream with a matte surface, a clean steel spoon resting on it", "fotos": ["imagenes/dulce-de-leche.jpg"] }
+  },
+  "luz": {
+    "adentro": "soft natural window light from the left, warm cream and wood tones, 50mm lens, shallow depth of field, slightly muted colors",
+    "afuera": "soft gray overcast light, wet reflections on the ground, cool tones, 50mm lens, shallow depth of field, slightly muted colors",
+    "recuerdo": "soft hazy morning light, faded warm film colors, light grain, 50mm lens, shallow depth of field"
+  },
+  "tomas": [
+    {
+      "id": "01-problema",
+      "tipo": "GENERAR",
+      "dura": 4,
+      "que": "Un ventilador viejo gira sin ganas en un comedor, al mediodía. La cortina apenas se mueve.",
+      "lugar": "comedor",
+      "luz": "adentro",
+      "cuadro": "the old fan in the center of the frame, the curtain hanging still behind it",
+      "accion": ["0-4s: the fan turns slowly and unevenly, the curtain lifts a little and falls still again"],
+      "plano": "medium shot, eye level",
+      "camara": "slow push in",
+      "sonido": "tired hum of the fan, one fly"
+    },
+    {
+      "id": "02-en-camino",
+      "tipo": "GENERAR",
+      "dura": 5,
+      "que": "Renata camina apurada bajo la llovizna y pasa por encima de un charco sin mirarlo.",
+      "personaje": "Renata",
+      "lugar": "vereda",
+      "luz": "afuera",
+      "cuadro": "she is on the left side of the frame, mid step, seen from the side, both hands in her pockets",
+      "accion": ["0-5s: she walks quickly along the sidewalk from left to right and steps over a puddle without looking down"],
+      "plano": "wide shot, eye level",
+      "camara": "tracking shot moving with her",
+      "sonido": "light rain, quick footsteps on wet stone"
+    },
+    {
+      "id": "03-habla-a-camara",
+      "tipo": "GENERAR",
+      "dura": 5,
+      "que": "Renata frena, mira a cámara y dice una sola frase, con media sonrisa.",
+      "personaje": "Renata",
+      "lugar": "vereda",
+      "luz": "afuera",
+      "cuadro": "she stands still in the center of the frame, both hands in her pockets, looking to one side",
+      "accion": ["0-1s: she turns her head and looks at the camera", "1-5s: she speaks with a half smile"],
+      "plano": "medium close-up, eye level",
+      "camara": "locked-off camera, no movement",
+      "sonido": "light rain",
+      "dice": { "texto": "Llueve, sí. Y yo salí igual.", "voz": "low amused voice, unhurried" }
+    },
+    {
+      "id": "04-objeto-vivo",
+      "tipo": "GENERAR",
+      "dura": 5,
+      "que": "Rulo, el tornillo más viejo del taller, se asoma al borde del banco buscando su tuerca. Da un paso atrás y nos mira, preocupado.",
+      "personaje": "Rulo",
+      "lugar": "banco de trabajo",
+      "luz": "adentro",
+      "fantasia": true,
+      "cuadro": "he stands close to the edge of the workbench, on the right side of the frame, looking straight ahead",
+      "accion": ["0-2s: he leans over the edge and looks down", "2-5s: he takes one small step back and turns his eyes to the camera, worried"],
+      "plano": "close-up, low angle",
+      "camara": "locked-off camera, no movement",
+      "sonido": "quiet workshop, tiny metallic taps"
+    },
+    {
+      "id": "05-otra-epoca",
+      "tipo": "GENERAR",
+      "dura": 5,
+      "que": "Una cuadra de barrio en los años sesenta: la bicicleta de reparto contra la pared, una silla en la vereda, un gato que cruza.",
+      "lugar": "calle de antes",
+      "luz": "recuerdo",
+      "cuadro": "the bicycle on the left, the empty chair on the right, nobody in the street",
+      "accion": ["0-5s: a cat walks slowly from the chair to the bicycle, a light curtain moves in the open door"],
+      "plano": "wide shot, eye level",
+      "camara": "slow push in",
+      "sonido": "distant radio murmur, birds"
+    },
+    {
+      "id": "06-vapor",
+      "tipo": "ANIMAR",
+      "dura": 4,
+      "que": "El café de verdad, desde una foto propia: sube el vapor y no se mueve nada más.",
+      "producto": "cafe",
+      "accion": ["0-4s: thin steam rises from the cup and drifts slowly to the right, nothing else moves"],
+      "plano": "close-up, eye level",
+      "camara": "slow push in",
+      "sonido": "quiet room, a spoon far away"
+    },
+    {
+      "id": "07-cuchara",
+      "tipo": "ANIMAR",
+      "dura": 5,
+      "que": "La cuchara, ya apoyada en el frasco, se hunde despacio y el dulce de leche se pliega alrededor.",
+      "producto": "dulce de leche",
+      "accion": ["0-5s: the spoon, already resting on the surface, sinks in slowly and the thick cream folds around it in soft ridges"],
+      "plano": "close-up, slightly high angle",
+      "camara": "locked-off camera, no movement",
+      "sonido": "quiet room ambience"
+    },
+    {
+      "id": "08-fondo",
+      "tipo": "GENERAR",
+      "dura": 6,
+      "que": "Una pared clara con la sombra de unas hojas que se mueve despacio. Encima va el precio o la promo, puesto al editar.",
+      "lugar": "pared",
+      "luz": "adentro",
+      "cuadro": "the empty wall fills the whole frame, a soft shadow of leaves near the lower left corner",
+      "accion": ["0-6s: the soft shadow of the leaves sways slowly on the wall"],
+      "plano": "flat front view",
+      "camara": "locked-off camera, no movement",
+      "sonido": "light breeze"
+    }
+  ]
+}

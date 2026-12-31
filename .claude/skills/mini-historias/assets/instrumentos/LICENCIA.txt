@@ -1,0 +1,4 @@
+Estas grabaciones son un recorte de la Versilian Community Sample Library (VCSL), de Versilian Studios LLC.
+Estan en dominio publico (CC0 1.0): se pueden usar en cualquier video, tambien comercial, sin pagar y sin dar credito.
+Original: https://github.com/sgossner/VCSL
+Aca se eligieron pocas notas de cada instrumento, se pasaron a mono y se emparejo el volumen y la afinacion.

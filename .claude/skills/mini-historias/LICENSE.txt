@@ -1,0 +1,30 @@
+MIT License
+
+Copyright (c) 2026 Pack de skills de video para negocios
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+Las letras de las carpetas "fuentes" son de sus autores y usan la SIL Open Font
+License 1.1: cada carpeta trae su LICENCIA-OFL.txt.
+
+Las grabaciones de las carpetas "instrumentos" son un recorte de la Versilian
+Community Sample Library (VCSL), de Versilian Studios, en dominio publico (CC0
+1.0). Las voces no vienen incluidas: Claude las baja aparte, con permiso, y son
+Supertonic 3, de Supertone, con licencia OpenRAIL-M.
