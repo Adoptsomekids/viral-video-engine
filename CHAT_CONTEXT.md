@@ -65,7 +65,8 @@
 - [x] Implemented Feminine & Sultry Voice Suite with cross-lingual phoneme adaptation and pitch modulation (`scripts/voice_showcase_sultry_female.py`).
 - [x] Extracted reference audio from YouTube and generated bilingual Angel voice clone showcase (`scripts/clone_voice.py`).
 - [x] Extracted second female speaker (YouTube @ 4:49) and generated Spanish voice cloning showcase with 3 variations (`scripts/clone_speaker2.py`).
-- [x] Implemented True Zero-Shot Neural Flow-Matching Voice Cloning with F5-TTS, replicating exact timbre and accent (`scripts/true_zero_shot_clone.py`).
+- [x] Implemented True Zero-Shot Neural Flow-Matching Voice Cloning with F5-TTS (`scripts/true_zero_shot_clone.py`).
+- [x] Deployed and integrated dedicated Native Spanish F5-TTS weights (`jpgallegoar/F5-Spanish`, trained on 218h of native Spanish) eliminating foreign phonetic artifacts (`scripts/true_spanish_f5_clone.py`).
 - [x] Implemented Expressive Neural SSML Suite with human whispering, affectionate, and gentle acoustic modulations (`scripts/voice_showcase_ssml.py`).
 - [x] Renamed user guide from `COMO-USAR.txt` to `HOW-TO-USE.md` in English.
 - [x] Implemented automated Trending News & Viral Topic Fetcher (`scripts/news_fetcher.py`).
