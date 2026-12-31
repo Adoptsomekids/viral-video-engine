@@ -68,7 +68,8 @@
 - [x] Implemented True Zero-Shot Neural Flow-Matching Voice Cloning with F5-TTS (`scripts/true_zero_shot_clone.py`).
 - [x] Deployed and integrated dedicated Native Spanish F5-TTS weights (`jpgallegoar/F5-Spanish`, trained on 218h of native Spanish) eliminating foreign phonetic artifacts (`scripts/true_spanish_f5_clone.py`).
 - [x] Integrated Resemble AI Chatterbox (`resemble-ai/chatterbox`) SOTA zero-shot voice cloning with emotion & exaggeration control (`scripts/chatterbox_clone.py`).
-- [x] Built Comprehensive Latin American & Spanish Female Voice Catalog with 8 distinct native regional accents (`scripts/voice_catalog_showcase.py`).
+- [x] Built Comprehensive Latin American & Spanish Female Voice Catalog with 8 distinct native regional accents (`scripts/voice_catalog_showcase.py`). Selected top female voice: `Ximena (España)`.
+- [x] Built Comprehensive Latin American & Spanish Male Voice Catalog with 6 distinct regional accents (`scripts/voice_male_catalog.py`).
 - [x] Implemented Broadcast Studio Audio Mastering Chain with parametric EQ, compression, de-essing, and EBU R128 (-14 LUFS) normalization (`scripts/studio_mastering.py`).
 - [x] Implemented Expressive Neural SSML Suite with human whispering, affectionate, and gentle acoustic modulations (`scripts/voice_showcase_ssml.py`).
 - [x] Renamed user guide from `COMO-USAR.txt` to `HOW-TO-USE.md` in English.
