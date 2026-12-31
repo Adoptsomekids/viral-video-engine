@@ -10,16 +10,19 @@
   - `user.name`: `Adoptsomekids`
   - `user.email`: `emiliogiacomog@gmail.com`
 
-## Infrastructure & Compute Specifications (Cluster Bravo)
-- **Platform**: Red Hat OpenShift Container Platform (OCP)
-- **Total Nodes**: 8 nodes (All Ready)
-- **Total vCPU**: 248 vCPU (244 vCPU assignable to pods)
-- **Total Memory**: ~2 TiB RAM (2,067 GiB assignable)
-- **Node Breakdown**:
-  - **Control Plane** (3 nodes: `r1-ru28r-c-v`, `r1-ru29l-c-v`, `r1-ru29r-c-v`): 16 vCPU & 62 GiB each (schedulable as workers).
-  - **Workers** (5 nodes: `r1-ru10-w-v`, `r1-ru12-w-v`, `r1-ru14-w-v`, `r1-ru16-w-v`, `r1-ru18-w-v`): 40 vCPU & 378 GiB each.
-  - **Storage**: OpenShift Data Foundation (ODF).
-  - **GPUs**: None (100% CPU-optimized rendering and AI inference architecture).
+## Infrastructure & Compute Specifications
+### Primary OCP Cluster (`f73l056.fusion.tadn.ibm.com`)
+- **Platform**: Red Hat OpenShift Container Platform (OCP bare-metal AI/GPU cluster)
+- **Total Nodes**: 9 nodes Ready (3 Control Plane + 6 Workers)
+- **Compute Capacity**: 864 vCPU, ~4.4 TiB RAM
+- **GPU Acceleration**: 20 NVIDIA GPUs
+  - 16x RTX PRO 6000 Blackwell (`compute-1-ru25`)
+  - 4x A100 40GB (`compute-1-ru27`)
+- **Installed Operators & Stacks**: NVIDIA GPU Operator, Run:ai, Cloud Pak for Data (CPD)
+- **In-Cluster Media & Model Services**:
+  - Media Serving (`cblum-media-serving`): ComfyUI, Whisper, Blender
+  - Model Serving Gateway (`model-serving` / OpenAI-compatible API): `qwen38-27b-nvfp4`, `deepseek-v41-flash`
+- **Security Rule**: No passwords, secrets or authorization tokens are stored or committed into the repository.
 
 ## Capacity & Throughput Feasibility
 - **Single Video Render Time (30-60s 1080x1920)**: ~15 to 45 seconds on 8-16 vCPUs.
@@ -53,8 +56,10 @@
 
 ## Current Status & Next Steps
 - [x] Initialized project repository with `Adoptsomekids` identity.
+- [x] Created and pushed initial code to remote repository `https://github.com/Adoptsomekids/viral-video-engine`.
 - [x] Extracted and integrated full `.claude/skills` video suite.
 - [x] Configured `.gitignore`, `package.json`, `requirements.txt`, `README.md`, and `CHAT_CONTEXT.md`.
+- [x] Verified authenticated connectivity to OCP Cluster `f73l056` (9 nodes Ready, bare-metal AI/GPU & model gateway).
 - [ ] Implement automated News & Trend Ingestion pipeline (`scripts/news_fetcher.py`).
 - [ ] Implement Edge-TTS & Subtitle sync generator (`scripts/tts_engine.py`).
 - [ ] Build Headless Canvas/Puppeteer frame renderer & FFmpeg compositing pipeline.
