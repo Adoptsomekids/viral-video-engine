@@ -64,6 +64,7 @@
 - [x] Integrated in-cluster Kokoro AI TTS (82M open-source neural model) and generated Voice Showcase v2 (`scripts/voice_showcase_v2.py`).
 - [x] Implemented Feminine & Sultry Voice Suite with cross-lingual phoneme adaptation and pitch modulation (`scripts/voice_showcase_sultry_female.py`).
 - [x] Extracted reference audio from YouTube and generated bilingual Angel voice clone showcase (`scripts/clone_voice.py`).
+- [x] Extracted second female speaker (YouTube @ 4:49) and generated Spanish voice cloning showcase with 3 variations (`scripts/clone_speaker2.py`).
 - [x] Implemented Expressive Neural SSML Suite with human whispering, affectionate, and gentle acoustic modulations (`scripts/voice_showcase_ssml.py`).
 - [x] Renamed user guide from `COMO-USAR.txt` to `HOW-TO-USE.md` in English.
 - [x] Implemented automated Trending News & Viral Topic Fetcher (`scripts/news_fetcher.py`).
