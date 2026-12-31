@@ -23,6 +23,8 @@ temp/
 .env
 .env.local
 *.log
+bob-task-*.json
+*.json.tmp
 
 # OS & Editor
 .DS_Store
