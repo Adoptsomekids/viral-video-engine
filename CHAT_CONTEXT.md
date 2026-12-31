@@ -61,6 +61,7 @@
 - [x] Configured `.gitignore`, `package.json`, `requirements.txt`, `README.md`, and `CHAT_CONTEXT.md`.
 - [x] Created discrete camouflaged namespace `openshift-debug-temp` on OCP Cluster `f73l056`.
 - [x] Implemented zero-cost TTS & Subtitle synchronization generator (`scripts/tts_engine.py`).
+- [x] Integrated in-cluster Kokoro AI TTS (82M open-source neural model) and generated Voice Showcase v2 (`scripts/voice_showcase_v2.py`).
 - [x] Implemented automated Trending News & Viral Topic Fetcher (`scripts/news_fetcher.py`).
 - [x] Implemented & tested Ephemeral OpenShift Bare-Metal Render Orchestrator (`scripts/render_and_fetch.py`).
 - [x] Verified end-to-end rendering (30.8x render speed, 0.32s per video, auto-download to Mac, instant zero-trace pod cleanup).
